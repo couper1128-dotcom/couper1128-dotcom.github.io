@@ -1,463 +1,2523 @@
-:root {
-  --bg: #e8eaec;
-  --ink: #282d31;
-  --muted: #737b80;
-  --mint: #a2edcc;
-  --shadow: 12px 12px 28px #cbd0d4, -12px -12px 28px #fff;
-  --inset: inset 5px 5px 12px #cdd1d5, inset -5px -5px 12px #fff;
-}
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 5% 0%, #f8f9fa, transparent 50%), var(--bg);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#desktop {
   min-height: 100vh;
-  color: var(--ink);
-  font-family: Arial, "Noto Sans KR", "Malgun Gothic", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-button, a { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; cursor: pointer; color: inherit; }
-button:focus-visible, a:focus-visible { outline: 3px solid #41886c; outline-offset: 5px; }
-button:disabled { opacity: 0.4; cursor: default; }
-[hidden] { display: none !important; }
-
-.window { max-width: 1320px; margin: 0 auto; padding: 0 62px; }
-
-main {
-  position: relative;
-  min-height: 720px;
-  padding: 35px 0 82px;
-  outline: 0;
-  text-align: center;
-}
-
-h1 {
-  font-size: 34px;
-  letter-spacing: -1.5px;
-  line-height: 1.4;
-  margin: 18px 0 12px;
-  font-weight: 750;
-}
-
-p { font-size: 14px; line-height: 1.9; color: var(--muted); margin: 0 0 34px; }
-
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  text-align: left;
-  min-height: 500px;
-  gap: 30px;
-}
-
-.intro h1 { font-size: 46px; letter-spacing: -2.5px; margin: 24px 0; }
-.intro p { font-size: 15px; line-height: 1.9; margin-bottom: 48px; }
-.mint-text { color: #55a888; }
-.hero-meal { position: relative; padding-bottom: 25px; transform: translateY(30px); }
-
-.meal-art {
-  display: block;
-  background-image: url("../images/meals.png");
-  background-size: 300% 100%;
-  background-repeat: no-repeat;
-  aspect-ratio: 1;
-  border-radius: 22px;
-}
-
-.art-0 { background-position: 0 50%; }
-.art-1 { background-position: 50% 50%; }
-.art-2 { background-position: 100% 50%; }
-
-.hero-meal > .meal-art {
-  width: 100%;
-  filter: drop-shadow(0 20px 15px #c4c9ce77);
-  border-radius: 38px;
-  box-shadow: 10px 14px 28px #b8bec6;
-}
-
-.action {
-  border: 1px solid #d1f1e3;
-  min-height: 52px;
-  border-radius: 28px;
-  padding: 14px 32px;
-  background: linear-gradient(135deg, #b4f2d8, #8ddbb9);
-  box-shadow: 6px 6px 14px #becdc6, -5px -5px 12px #fff, inset 0 2px 3px #e1fff0;
-  font-size: 14px;
-  font-weight: 650;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.action:hover { transform: translateY(-3px); }
-.action:active { box-shadow: inset 4px 4px 8px #7cbca1, inset -3px -3px 8px #d3ffe9; }
-
-.options { display: flex; justify-content: center; gap: 25px; margin: 38px 0 42px; }
-
-.option {
-  border: 1px solid #f4f6f7;
-  background: linear-gradient(145deg, #edf0f2, #e4e7e9);
-  border-radius: 25px;
-  box-shadow: var(--shadow);
-  transition: transform 0.25s, box-shadow 0.25s;
-  position: relative;
-  padding: 30px;
-  min-height: 120px;
-  min-width: 0;
-}
-
-.option:hover { transform: translateY(-6px); }
-
-.option[aria-pressed="true"] {
-  box-shadow: var(--inset);
-  border: 1px solid #78c9aa;
-  background: linear-gradient(145deg, #e5eee9, #e3e9e6);
-}
-
-.food { flex: 1; text-align: left; padding: 18px 18px 28px; max-width: 345px; }
-.food .meal-art { width: 100%; margin-bottom: 12px; }
-.food-copy { display: grid; gap: 8px; padding-left: 10px; }
-.option > small { font-size: 8px; color: #949ca2; letter-spacing: 1.5px; }
-.food-copy strong { font-size: 23px; letter-spacing: -1px; }
-
-.round-arrow {
-  position: absolute;
-  right: 22px;
-  bottom: 31px;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  box-shadow: 4px 4px 8px #c9cfd3, -4px -4px 8px #fff;
-  font-size: 22px;
-  color: #78878a;
-}
-
-.food:nth-child(2) .round-arrow { background: #c4e9d9; }
-.food:nth-child(3) .round-arrow { background: #f7dfbf; }
-
-.price-options .option {
+  background: #2146b5;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  align-items: flex-start;
-  flex: 1;
-  max-width: 330px;
-}
-
-.option strong { font-size: 19px; }
-.select-dot { border-radius: 50%; width: 17px; height: 17px; box-shadow: var(--inset); align-self: flex-end; }
-
-.option[aria-pressed="true"] .select-dot {
-  background: #6bcca4;
-  box-shadow: inset 2px 2px 3px #56a786, 0 0 10px #9eeac9;
-}
-
-.method-options .option { flex: 1; display: grid; justify-items: center; gap: 16px; padding: 26px 15px; }
-
-.method-icon {
-  font-size: 35px;
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  border-radius: 20px;
-  box-shadow: 5px 5px 12px #cbd0d4, -5px -5px 12px white;
-  color: #6d847c;
-}
-
-.chosen-meal {
-  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  margin: 0 auto;
-  width: max-content;
-  padding: 9px 25px 9px 9px;
-  border-radius: 60px;
-  box-shadow: 5px 5px 13px #cdd2d6, -5px -5px 13px #fff;
-  text-align: left;
+  gap: 36px;
+  padding: 60px 20px;
 }
 
-.chosen-meal .meal-art { width: 67px; border-radius: 50%; }
-.chosen-meal b { font-size: 14px; }
-.summary { display: flex; justify-content: center; gap: 13px; margin: 0 0 25px; flex-wrap: wrap; }
-.badge { font-size: 10px; color: #8a9399; }
-.badge strong { margin-left: 8px; color: #535f65; font-size: 11px; }
-.badge + .badge { border-left: 1px solid #cbd0d4; padding-left: 13px; }
-
-.panel {
-  max-width: 820px;
-  margin: 28px auto 32px;
-  border: 1px solid #f7f8f9;
-  border-radius: 28px;
-  padding: 22px 32px;
-  background: linear-gradient(135deg, #edf0f2, #e5e8ea);
-  box-shadow: var(--shadow);
-  text-align: left;
-}
-
-.panel > b { font-size: 12px; color: #8b959b; display: block; padding: 8px 0 14px; }
-
-.row {
+.desktop-header {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  right: 30px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 0;
-  border-bottom: 1px solid #d4dade;
-  font-size: 14px;
-}
-
-.row:last-child { border-bottom: 0; }
-.row small { display: block; color: #8d959b; font-size: 11px; line-height: 1.8; margin-top: 5px; }
-.row b { white-space: nowrap; font-size: 17px; font-weight: 600; }
-.ingredients .row span:first-child { flex: 1; }
-.ingredients .row span:nth-child(2) { flex: 1; color: #959da3; font-size: 12px; }
-.panel p { font-size: 12px; text-align: center; margin: 20px 0 2px; }
-.foot { display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap; }
-.tag { font-size: 11px; color: #849189; border-radius: 20px; padding: 12px 18px; box-shadow: var(--inset); }
-.foot .action { margin-left: 20px; }
-
-.back {
-  border: 0;
-  background: #eef0f2;
-  position: fixed;
-  bottom: 24px;
-  left: max(24px, calc((100% - 1196px) / 2));
-  z-index: 2;
-  width: 72px;
-  color: #58646b;
-  font-size: 12px;
-  padding: 10px;
-  border-radius: 12px;
-}
-
-.bar { flex: 1; max-width: 400px; height: 16px; border-radius: 12px; overflow: hidden; box-shadow: var(--inset); }
-.bar i { display: block; height: 100%; border-radius: 12px; background: linear-gradient(90deg, #b7ead5, #79cba8); }
-
-.totals {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 15px 0 25px;
-  text-align: center;
-  color: #7e888e;
-  font-size: 12px;
-  border-bottom: 1px solid #d3d9dc;
-}
-
-.totals > div { padding: 22px; border-radius: 21px; box-shadow: var(--inset); }
-
-.totals strong {
-  display: block;
-  font-size: 34px;
-  font-weight: 600;
-  color: #354b43;
-  margin-top: 18px;
-  letter-spacing: -1px;
-}
-
-.desktop {
-  margin: 0;
-  display: grid;
-  justify-items: center;
-  gap: 18px;
-  border: 0;
-  background: none;
-  color: #525e62;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 12px;
-  border-radius: 24px;
+  color: white;
+  font-family: monospace;
 }
 
 .folder {
-  display: grid;
-  place-items: center;
-  width: 86px;
-  height: 82px;
-  border: 1px solid #d1f1e3;
-  border-radius: 23px;
-  background: linear-gradient(145deg, #b4f2d8, #8ddbb9);
-  box-shadow: var(--shadow), inset 0 2px 3px #e1fff0;
+  background: none;
+  border: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-family: monospace;
+  font-size: 18px;
 }
 
 .folder img {
-  display: block;
-  width: 47px;
-  height: 48px;
+  width: 180px;
+  height: 160px;
   object-fit: contain;
-  filter: drop-shadow(2px 3px 3px #41725d55);
 }
 
-body:has(#window[hidden]) { display: grid; place-items: center; }
-.desktop:hover .folder { transform: translateY(-2px); }
-
-@media (prefers-reduced-motion: no-preference) {
-  main > h1, main > .intro, main > .options, main > .panel { animation: arrive 0.4s ease-out; }
-  @keyframes arrive {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+.folder:hover img {
+  transform: translateY(-5px);
 }
 
-@media (max-width: 800px) {
-  .window { padding: 0 25px; }
-  .intro h1 { font-size: 34px; }
-  .intro { gap: 10px; }
-  .option { padding: 20px; }
-  .options { gap: 15px; }
-  .food { padding: 10px 10px 24px; }
-  .food-copy strong { font-size: 18px; }
-  .round-arrow { right: 14px; bottom: 27px; width: 27px; height: 27px; font-size: 17px; }
-  .method-options .option strong { font-size: 14px; }
-  .option strong { font-size: 15px; }
-  h1 { font-size: 28px; }
+.window {
+  width: min(620px, 100%);
+  border: 2px solid black;
+  background: white;
+  box-shadow: 6px 6px 0 #111;
 }
 
-@media (max-width: 560px) {
-  .window { padding: 0 20px; }
-  main { padding-top: 25px; min-height: calc(100vh - 91px); }
-  .intro { grid-template-columns: 1fr; text-align: center; gap: 15px; }
-  .intro-copy { order: 1; }
-  .intro h1 { font-size: 34px; margin: 15px 0; }
-  .intro p { font-size: 13px; margin-bottom: 34px; }
-
-  .hero-meal {
-    max-width: 275px;
-    margin: 0 auto;
-    width: 100%;
-    padding-bottom: 15px;
-    transform: none;
-    margin-top: 14px;
-  }
-
-  .food-options { flex-direction: column; margin-top: 25px; gap: 20px; }
-
-  .food {
-    display: flex;
-    align-items: center;
-    max-width: none;
-    padding: 10px 18px;
-    width: 100%;
-    min-height: 130px;
-    border-radius: 25px;
-  }
-
-  .food .meal-art { width: 115px; margin: 0 12px 0 -5px; flex-shrink: 0; }
-  .food-copy { gap: 8px; padding-left: 0; }
-  .food-copy strong { font-size: 20px; }
-  .round-arrow { right: 17px; bottom: 20px; }
-  .price-options { flex-direction: column; gap: 18px; }
-  .price-options .option { width: 100%; max-width: none; min-height: 115px; padding: 22px; gap: 14px; }
-  .price-options strong { font-size: 20px; }
-  .price-options .select-dot { position: absolute; right: 23px; top: 48px; }
-  .method-options { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .method-icon { width: 52px; height: 52px; font-size: 28px; }
-  .method-options .option strong { font-size: 17px; }
-  .summary { gap: 7px; }
-  .badge { font-size: 8px; }
-  .badge strong { font-size: 9px; margin-left: 4px; }
-  .badge + .badge { padding-left: 7px; }
-  .panel { padding: 18px 20px; border-radius: 23px; margin-top: 24px; }
-  .row { font-size: 12px; gap: 10px; }
-  .row b { font-size: 14px; }
-  .row small { font-size: 10px; }
-  .row span:first-child { max-width: 75%; }
-  h1 { font-size: 25px; margin-top: 15px; }
-  p { font-size: 12px; }
-  .totals { gap: 12px; font-size: 10px; }
-  .totals > div { padding: 20px 7px; }
-  .totals strong { font-size: 24px; }
-  .bar { max-width: 95px; height: 12px; }
-  .compare .row > span:first-child { font-size: 11px; }
-  .foot { gap: 10px; }
-  .foot .action { margin-left: 0; }
-  .tag { font-size: 9px; padding: 10px; }
+.title-bar {
+  background: #edff00;
+  border-bottom: 2px solid black;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: monospace;
+  font-weight: bold;
 }
 
-.method-options .method-art {
-  display: block;
-  width: 132px;
-  height: 176px;
-  background-image: url("../images/methods.png");
-  background-size: 400% 100%;
-  background-repeat: no-repeat;
-  border-radius: 20px;
+#close {
+  background: white;
+  border: 1px solid black;
+  width: 25px;
+  height: 25px;
+}
+
+.window-content {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+
+p {
+  font-size: 17px;
+  color: #555;
+}
+
+.start-button {
+  background: #edff00;
+  border: 2px solid black;
+  padding: 12px 32px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.start-button:hover {
+  background: black;
+  color: #edff00;
+}
+
+/* SCENE 01 — Layout adjustment */
+
+#desktop {
+  gap: 30px;
+}
+
+.folder {
+  gap: 12px;
+}
+
+.folder img {
+  width: 160px;
+  height: 110px;
+  object-fit: contain;
+  transform: scale(3);
+}
+
+.folder:hover img {
+  transform: scale(3) translateY(-2px);
+}
+
+.folder span {
+  position: relative;
+  margin-top: -20px;
+}
+
+.window {
+  width: min(1000px, 90vw);
+  border: 1px solid black;
   box-shadow: none;
 }
 
-.method-art-0 { background-position: 0% 50%; }
-.method-art-1 { background-position: 33.333333% 50%; }
-.method-art-2 { background-position: 66.666667% 50%; }
-.method-art-3 { background-position: 100% 50%; }
-.method-options .option[aria-pressed="true"] .method-art { outline: 2px solid #a0d9bf; outline-offset: 4px; }
-
-@media (max-width: 800px) {
-  .method-options .method-art { width: 105px; height: 140px; }
-  .method-options .option { padding: 22px 10px; }
+.title-bar {
+  border-bottom: 1px solid black;
+  padding: 12px 16px;
 }
 
-@media (max-width: 560px) {
-  .method-options .method-art { width: 102px; height: 136px; }
-  .method-options .option { gap: 12px; padding: 18px 8px; }
+#close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
 }
 
-.choice-context {
+.window-content {
+  padding: 36px 20px;
+}
+
+.start-button {
+  border: 1px solid black;
+  font-weight: normal;
+}
+.window-content h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.window-content p {
+  font-size: 15px;
+  line-height: 2;
+  color: #333333;
+}
+/* SCENE 02 — MENU SELECT */
+
+.menu-content {
+  padding: 40px 36px 26px;
+  text-align: center;
+}
+
+.menu-content h1 {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+.menu-content p {
+  font-size: 15px;
+  line-height: 2;
+  margin: 0;
+  color: #555;
+}
+
+.food-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 85px minmax(17px, auto);
-  row-gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 36px 0;
+}
+
+.food-card {
+  background: white;
+  border: 1px solid black;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+}
+
+.food-card span {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.food-card.selected {
+  background: #edff00;
+}
+
+.menu-navigation {
+  display: flex;
+  justify-content: space-between;
+}
+
+.menu-navigation button {
+  border: 1px solid black;
+  background: white;
+  padding: 12px 28px;
+  font-size: 15px;
+}
+
+#next02 {
+  background: #edff00;
+}
+
+#next02:disabled {
+  background: #eeeeee;
+  color: #999999;
+  cursor: default;
+}
+
+#close02 {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .food-grid {
+    gap: 8px;
+  }
+
+  .food-card img {
+    height: 100px;
+  }
+
+  .food-card span {
+    font-size: 13px;
+  }
+
+  .menu-content {
+    padding: 24px 12px;
+  }
+}
+
+/* MENU SELECT — Card adjustment */
+
+.food-grid {
+  width: 94%;
+  margin: 28px auto;
+  gap: 18px;
+}
+
+.food-card {
+  padding: 12px 10px 18px;
+  gap: 0;
+  border: 1px solid black;
+  box-shadow: none;
+  transition: background-color 0.15s;
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+}
+
+.food-card span {
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: -22px;
+}
+
+/* Mouse hover */
+.food-card:hover {
+  box-shadow: 3px 3px 0 #111111;
+}
+
+/* Selected */
+.food-card.selected {
+  background: #f3f78b;
+}
+.menu-navigation {
+  width: 94%;
+  margin: 0 auto;
+}
+/* PRICE ESTIMATE */
+
+.estimate-content {
+  padding: 40px 36px 26px;
+  text-align: center;
+}
+
+.estimate-content h1 {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+.estimate-content p {
+  font-size: 15px;
+  color: #555;
+  line-height: 2;
+  margin: 0;
+}
+
+.estimate-grid {
+  width: 94%;
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.estimate-food {
+  border: 1px solid black;
+  padding: 12px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.estimate-food img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+}
+
+.estimate-food span {
+  font-size: 15px;
+  margin-top: -20px;
+}
+
+.estimate-control {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+}
+
+.estimate-label {
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #555;
+}
+
+#priceValue {
+  font-size: 42px;
+  font-family: monospace;
+  font-weight: bold;
+  margin: 24px 0 32px;
+}
+
+.price-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.price-controls button {
+  width: 34px;
+  height: 34px;
+  background: white;
+  border: 1px solid black;
+  font-size: 20px;
+}
+
+.price-controls button:hover {
+  background: #f3f78b;
+}
+
+#priceSlider {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 2px;
+  background: black;
+  cursor: pointer;
+}
+
+#priceSlider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 26px;
+  background: #edff00;
+  border: 1px solid black;
+  border-radius: 0;
+}
+
+.price-range {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 46px 0;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+#next03 {
+  background: #edff00;
+}
+
+#close03 {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .estimate-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .estimate-food img {
+    height: 160px;
+  }
+
+  .estimate-content {
+    padding: 24px 12px;
+  }
+}
+
+/* Opening window animation */
+
+@keyframes openWindow {
+  0% {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#message:not([hidden]) {
+  transform-origin: center;
+  animation: openWindow 0.6s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Food bounce animation */
+
+@keyframes foodJump {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  35% {
+    transform: translateY(-13px);
+  }
+
+  65% {
+    transform: translateY(0);
+  }
+
+  80% {
+    transform: translateY(-4px);
+  }
+}
+
+#scene02 .food-card:hover img {
+  animation: foodJump 0.45s ease-in-out;
+}
+
+/* SCENE 04 — METHOD SELECT */
+
+.method-content {
+  padding: 30px 48px 24px;
+  text-align: center;
+}
+
+.method-content h1 {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+.method-content p {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 24px;
+}
+
+.method-summary {
+  display: flex;
+  justify-content: space-between;
+  background: #f5f5f5;
+  border: 1px solid #aaa;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.method-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid black;
+  padding: 10px 16px 18px;
+  cursor: pointer;
+}
+
+.method-card img {
+  width: 180px;
+  height: 130px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.method-card span {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.method-card small {
+  font-family: monospace;
+  font-size: 10px;
+  color: #666;
+  margin-top: 6px;
+}
+
+.method-card:hover {
+  box-shadow: 3px 3px 0 black;
+}
+
+.method-card:hover img {
+  animation: foodJump 0.45s ease-in-out;
+}
+
+.method-card.selected {
+  background: #f3f78b;
+}
+
+.method-navigation {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+
+#back04 {
+  background: white;
+  border: 1px solid black;
+  padding: 10px 24px;
+  font-size: 13px;
+}
+
+#back04:hover {
+  background: #f3f78b;
+}
+
+#close04 {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+}
+
+#scene04 {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .method-content {
+    padding: 20px;
+  }
+
+  .method-card img {
+    height: 100px;
+  }
+
+  .method-summary {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* SCENE 04 — Layout adjustment */
+
+#scene04 {
+  width: min(900px, 90vw);
+  max-height: none;
+  overflow: visible;
+}
+
+#scene04 .method-content {
+  padding: 24px 48px 22px;
+}
+
+#scene04 .method-content h1 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+#scene04 .method-content p {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+#scene04 .method-summary {
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+#scene04 .method-grid {
+  gap: 12px;
+}
+
+#scene04 .method-card {
+  height: 140px;
+  padding: 8px 12px;
+  gap: 0;
+}
+
+#scene04 .method-card img {
+  width: 210px;
+  height: 105px;
+  object-fit: contain;
+  scale: 1.3;
+}
+
+#scene04 .method-card span {
+  font-size: 13px;
+  margin-top: 0;
+}
+
+#scene04 .method-card small {
+  display: none;
+}
+
+#scene04 .method-navigation {
+  margin-top: 18px;
+}
+
+#scene04 .method-card.selected {
+  background: #f3f78b;
+}
+/* Unify window size */
+
+#scene03,
+#scene04 {
+  width: min(1000px, 90vw);
+  height: 580px;
+  box-sizing: border-box;
+}
+
+#scene04 .method-content {
+  padding: 24px 60px 20px;
+}
+
+#scene04 .method-card {
+  height: 140px;
+}
+
+#scene04 .method-grid {
+  gap: 12px;
+}#scene04 .method-card span {
+  position: relative;
+  top: -8px;
+}
+/* SCENE 05-A — HOME COOKING */
+
+#scene05a {
+  width: min(1000px, 90vw);
+  height: 580px;
+  box-sizing: border-box;
+}
+
+.cooking-content {
+  padding: 24px 36px;
+  text-align: center;
+}
+
+.cooking-content h1 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.cooking-content p {
+  font-size: 13px;
+  color: #555;
+}
+
+.cooking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.cooking-panel {
+  border: 1px solid black;
+  padding: 12px;
+  height: 335px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.panel-label {
+  font-family: monospace;
+  font-size: 12px;
+  border-bottom: 1px solid #aaa;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+#ingredientList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 49px;
+  border: 1px solid #aaa;
+  background: white;
+  cursor: grab;
+  font-size: 13px;
+}
+
+.ingredient-item img {
+  width: 55px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.ingredient-item:hover {
+  background: #f3f78b;
+}
+
+.ingredient-item:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cooking-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
 }
 
-.choice-context .chosen-meal { grid-area: 1 / 1; justify-self: center; }
-.choice-context .summary { grid-area: 2 / 1; margin: 0; }
-.choice-context + h1 { margin-top: 12px; }
-
-@media (min-width: 901px) {
-  .screen-1 > p, .screen-2 > p, .screen-3 > p { margin-bottom: 24px; }
-
-  .food-options, .price-options, .method-options {
-    display: flex;
-    width: 100%;
-    max-width: 1040px;
-    gap: 22px;
-    margin: 0 auto 24px;
-  }
-
-  .food-options .option, .price-options .option, .method-options .option {
-    flex: 1 1 0;
-    max-width: none;
-    height: 250px;
-    padding: 16px;
-  }
-
-  .food-options .option { display: flex; flex-direction: column; }
-  .food-options .meal-art { width: 154px; height: 154px; align-self: center; flex-shrink: 0; }
-  .price-options .option { justify-content: center; align-items: center; }
-  .method-options .option { align-content: center; gap: 8px; }
-  .method-options .method-art { width: 108px; height: 144px; }
+#cookingStage {
+  position: relative;
+  width: 100%;
+  height: 210px;
 }
 
-@media (max-width: 900px) {
-  .choice-context:empty { display: none; }
-  .back { bottom: 14px; left: 12px; }
-}.meal-art,
-.method-options .method-art {
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
+#panImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.meal-art.art-0 { background-image: url("../images/kimchi-rice.png"); }
-.meal-art.art-1 { background-image: url("../images/pasta.png"); }
-.meal-art.art-2 { background-image: url("../images/pork-cutlet.png"); }
+#addedIngredients {
+  position: absolute;
+  top: 30%;
+  left: 15%;
+  width: 60%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: none;
+}
 
-.method-options .method-art-0 { background-image: url("../images/home-cooking.png"); }
-.method-options .method-art-1 { background-image: url("../images/convenience-store.png"); }
-.method-options .method-art-2 { background-image: url("../images/delivery.png"); }
-.method-options .method-art-3 { background-image: url("../images/restaurant.png"); }
+#addedIngredients img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  animation: ingredientDrop 0.4s ease-out;
+}
+
+@keyframes ingredientDrop {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes panShake {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.pan-shaking {
+  animation: panShake 0.3s infinite;
+}
+
+#cookingDrop.drag-over {
+  background: #f3f78b;
+}
+
+.cooking-monitor {
+  text-align: left;
+}
+
+.cooking-monitor strong {
+  font-family: monospace;
+  font-size: 27px;
+  display: block;
+  margin: 10px 0 18px;
+}
+
+.cooking-monitor hr {
+  border: none;
+  border-top: 1px solid #aaa;
+}
+
+#cookingLog {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #555;
+  max-height: 105px;
+  overflow-y: auto;
+}
+
+#cookStart,
+#back05a,
+#next05a {
+  border: 1px solid black;
+  padding: 10px 22px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#cookStart,
+#next05a {
+  background: #edff00;
+}
+
+#cookStart:disabled,
+#next05a:disabled,
+#back05a:disabled {
+  background: #eee;
+  color: #999;
+  cursor: default;
+}
+
+.cooking-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+#close05a {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+}
+
+@keyframes spongeWash {
+  0%, 100% {
+    transform: translateX(-20px);
+  }
+
+  50% {
+    transform: translateX(20px);
+  }
+}
+
+.washing {
+  animation: spongeWash 0.6s infinite;
+}
+
+/* SCENE 05-A — NEW DESIGN */
+
+#scene05a {
+  width: min(1000px, 90vw);
+  height: 580px;
+}
+
+#scene05a .cooking-content {
+  padding: 18px 36px;
+}
+
+#scene05a h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+#cookingHint {
+  margin: 8px 0 14px;
+}
+
+/* 顶部食物信息栏 */
+
+.cooking-summary {
+  display: flex;
+  justify-content: space-between;
+  border: 1px dashed #999;
+  padding: 9px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+/* 三栏比例 */
+
+#scene05a .cooking-grid {
+  grid-template-columns: 1fr 1.65fr 1fr;
+  gap: 12px;
+  margin-top: 0;
+}
+
+#scene05a .cooking-panel {
+  height: 310px;
+  padding: 0;
+  overflow: hidden;
+}
+
+#scene05a .panel-label {
+  background: #eeeeee;
+  border-bottom: 1px solid black;
+  padding: 9px;
+  margin: 0;
+  font-size: 11px;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 左侧食材 */
+
+#ingredientList {
+  padding: 7px;
+  gap: 4px;
+}
+
+#scene05a .ingredient-item {
+  height: 48px;
+  padding: 0 6px;
+  gap: 8px;
+  text-align: left;
+  overflow: hidden;
+}
+
+#scene05a .ingredient-item img {
+  width: 75px;
+  height: 45px;
+  object-fit: contain;
+  transform: scale(3.2);
+}
+
+.ingredient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.ingredient-info small {
+  font-size: 10px;
+  color: #666;
+}
+
+#scene05a .ingredient-item:disabled {
+  opacity: 0.55;
+  background: #eeeeee;
+}
+
+/* 中间的大锅 */
+
+#scene05a .cooking-center {
+  justify-content: flex-start;
+  position: relative;
+}
+
+#cookingStage {
+  width: 100%;
+  height: 210px;
+  flex-shrink: 0;
+}
+
+#panImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(2.3);
+}
+
+/* 食材集中在锅中 */
+
+#addedIngredients {
+  position: absolute;
+  top: 48%;
+  left: 43%;
+  width: 95px;
+  height: 65px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 0;
+  z-index: 2;
+}
+
+#addedIngredients img {
+  width: 28px;
+  height: 28px;
+  margin: -3px;
+  object-fit: contain;
+  scale: 3;
+}
+
+#cookingStatus {
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+
+#cookStart {
+  position: relative;
+  z-index: 3;
+  padding: 7px 18px;
+}
+
+/* 右侧成本监视器 */
+
+#scene05a .cooking-monitor p {
+  margin: 12px 12px 5px;
+}
+
+#scene05a .cooking-monitor strong {
+  font-size: 26px;
+  margin: 5px 12px 12px;
+}
+
+#scene05a .cooking-monitor hr {
+  margin: 0 12px;
+  border-top: 1px dashed #aaa;
+}
+
+#cookingLog {
+  margin: 8px 12px;
+  font-size: 11px;
+  line-height: 1.7;
+  max-height: 95px;
+}
+
+/* 底部三个进度阶段 */
+
+.cooking-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.cooking-steps div {
+  border: 1px solid #aaa;
+  background: #eeeeee;
+  color: #999;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.cooking-steps .active {
+  background: #edff00;
+  border-color: black;
+  color: black;
+}
+
+.cooking-steps .completed {
+  background: #f3f78b;
+  color: black;
+}
+
+#scene05a .cooking-navigation {
+  margin-top: 12px;
+}
+
+/* SCENE 05-A FINAL ADJUSTMENT */
+
+/* 增加整个窗口高度 */
+#scene05a {
+  height: 640px;
+}
+
+/* 调整内容区域 */
+#scene05a .cooking-content {
+  padding: 22px 36px 24px;
+}
+
+/* 增加三栏高度 */
+#scene05a .cooking-panel {
+  height: 330px;
+}
+
+/* 去掉中间的小标题栏 */
+#cookingDrop .panel-label {
+  display: none;
+}
+
+/* 中间区域重新居中 */
+#scene05a .cooking-center {
+  justify-content: center;
+}
+
+/* 锅的位置 */
+#cookingStage {
+  height: 240px;
+}
+
+/* 锅内食材的位置 */
+#addedIngredients {
+  top: 46%;
+  left: 45%;
+  width: 95px;
+  height: 65px;
+  gap: 0;
+}
+
+/* 放大锅内食材 */
+#addedIngredients img {
+  width: 28px;
+  height: 28px;
+  margin: -4px;
+  scale: 5.5;
+}
+
+/* 固定提示文字区域高度 */
+#cookingStatus {
+  height: 16px;
+  margin: 0 0 8px;
+}
+
+/* 底部进度条间距 */
+#scene05a .cooking-steps {
+  margin-top: 16px;
+}
+
+/* 上一页和下一页按钮 */
+#scene05a .cooking-navigation {
+  margin-top: 16px;
+}
+/* 单独调整成品料理图片大小 */
+
+#panImage[src="images/paocaichaofan.png"] {
+  transform: scale(1.65);
+}
+/* SCENE 05-A — COOKING EFFECTS */
+
+/* 热气 */
+
+.cooking-steam {
+  position: absolute;
+  left: 43%;
+  top: 5%;
+  width: 130px;
+  height: 130px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cooking-steam svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cooking-steam path {
+  fill: none;
+  stroke: #bcbcbc;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: steamRise 1.5s infinite;
+}
+
+.cooking-steam path:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.cooking-steam path:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  35% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+}
+
+/* 成品弹出 */
+
+.meal-pop {
+  animation: mealPop 0.6s ease-out;
+}
+
+@keyframes mealPop {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+
+  65% {
+    scale: 1.12;
+    opacity: 1;
+  }
+
+  85% {
+    scale: 0.96;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/* 洗碗时的空盘子 */
+
+#panImage[src="images/wan.png"] {
+  transform: scale(1.65);
+}
+
+/* 泡菜炒饭逐渐消失 */
+
+.food-disappear {
+  animation: foodDisappear 1.5s forwards;
+}
+
+@keyframes foodDisappear {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* 海绵 */
+
+.wash-sponge {
+  position: absolute;
+  width: 130px;
+  height: 100px;
+  object-fit: contain;
+  left: calc(50% - 65px);
+  top: calc(50% - 50px);
+  scale: 2;
+  z-index: 8;
+  pointer-events: none;
+  animation: scrubPlate 1.2s infinite ease-in-out;
+}
+
+@keyframes scrubPlate {
+  0%, 100% {
+    transform: translate(-55px, -20px)
+               rotate(-12deg);
+  }
+
+  25% {
+    transform: translate(55px, -20px)
+               rotate(10deg);
+  }
+
+  50% {
+    transform: translate(-55px, 25px)
+               rotate(-10deg);
+  }
+
+  75% {
+    transform: translate(55px, 25px)
+               rotate(12deg);
+  }
+}
+
+/* 半透明泡泡 */
+
+.wash-bubble {
+  position: absolute;
+  border: 1px solid #a5cbd6;
+  background: rgba(220, 243, 250, 0.75);
+  border-radius: 50%;
+  box-shadow: inset 3px 3px 0
+              rgba(255, 255, 255, 0.8);
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  animation: bubbleAppear 1.2s forwards;
+}
+
+@keyframes bubbleAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+/* 洗干净后的闪光 */
+
+.clean-sparkle {
+  position: absolute;
+  color: #d9bd00;
+  font-size: 32px;
+  z-index: 9;
+  pointer-events: none;
+  animation: cleanShine 0.9s forwards;
+}
+
+@keyframes cleanShine {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+#panImage[src="images/yimian 2.png"],
+#panImage[src="images/zhupai.png"] {
+  transform: scale(1.65);
+}
+/* SCENE 05-B : CONVENIENCE STORE */
+
+#scene05b {
+  width: min(1000px, 90vw);
+  height: 640px;
+  box-sizing: border-box;
+}
+
+.store-content {
+  padding: 22px 36px 24px;
+  text-align: center;
+}
+
+#scene05b h1 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+#storeHint {
+  margin: 8px 0 14px;
+}
+
+.store-summary {
+  display: flex;
+  justify-content: space-between;
+  border: 1px dashed #999;
+  padding: 9px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr 1fr;
+  gap: 12px;
+}
+
+.store-panel {
+  border: 1px solid black;
+  height: 330px;
+  overflow: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#scene05b .panel-label {
+  background: #eee;
+  border-bottom: 1px solid black;
+  padding: 9px;
+  font: 11px monospace;
+  text-align: left;
+}
+
+/* 左侧商品 */
+
+#storeProduct {
+  width: 100%;
+  height: 270px;
+  background: white;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  overflow: hidden;
+}
+
+#storeProductImage {
+  width: 150px;
+  height: 160px;
+  object-fit: contain;
+  transform: scale(2);
+  pointer-events: none;
+}
+
+#storeProductName {
+  font-size: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+#storeProductPrice {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+#storeProduct:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 中央操作区域 */
+
+.store-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#storeStage {
+  width: 100%;
+  height: 240px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#storeBasket,
+#storeStageProduct,
+#storeScanner,
+#storeMicrowave {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 购物篮 */
+
+#storeBasket {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transform: scale(1.8);
+}
+
+/* 包装食品 */
+
+#storeStageProduct {
+  width: 50%;
+  height: 65%;
+  left: 25%;
+  top: 5%;
+  transform: scale(1.8);
+  z-index: 2;
+}
+
+/* 扫码机 */
+
+#storeScanner {
+  width: 90px;
+  height: 145px;
+  right: 10px;
+  top: 10px;
+  z-index: 4;
+  transform: rotate(-20deg);
+}
+
+/* 红色扫描线 */
+
+#storeLaser {
+  position: absolute;
+  left: 25%;
+  top: 25%;
+  width: 50%;
+  height: 3px;
+  background: #ff3030;
+  box-shadow: 0 0 8px #ff3030;
+  z-index: 5;
+  animation: storeScan 0.7s infinite alternate;
+}
+
+@keyframes storeScan {
+  from { top: 25%; }
+  to { top: 65%; }
+}
+
+/* 微波炉 */
+
+#storeMicrowave {
+  width: 90%;
+  height: 90%;
+  left: 5%;
+  top: 5%;
+  z-index: 1;
+}
+
+/* 微波炉内部 */
+
+#storeMicrowaveInside {
+  position: absolute;
+  width: 48%;
+  height: 51%;
+  left: 11%;
+  top: 25%;
+  overflow: hidden;
+  z-index: 2;
+  background: rgba(255, 185, 65, 0.15);
+}
+
+#storeTurntable {
+  position: absolute;
+  width: 100%;
+  height: 75%;
+  left: 0;
+  bottom: -5%;
+  object-fit: contain;
+}
+
+#storeHeatingFood {
+  position: absolute;
+  width: 85%;
+  height: 90%;
+  left: 7.5%;
+  top: 0;
+  object-fit: contain;
+  scale: 1.5;
+}
+
+/* 微波炉加热动画 */
+
+.store-heating #storeTurntable,
+.store-heating #storeHeatingFood {
+  animation: storeRotate 1.6s linear infinite;
+}
+
+.store-heating #storeMicrowaveInside {
+  animation: storeLight 0.8s infinite alternate;
+}
+
+@keyframes storeRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes storeLight {
+  from {
+    background: rgba(255, 180, 40, 0.12);
+  }
+
+  to {
+    background: rgba(255, 180, 40, 0.35);
+  }
+}
+
+/* 商品弹出 */
+
+.store-pop {
+  animation: storePop 0.6s ease-out;
+}
+
+@keyframes storePop {
+  0% {
+    scale: 0.3;
+    opacity: 0;
+  }
+
+  65% {
+    scale: 1.12;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/* 拖拽时的背景 */
+
+#storeDrop.drag-over {
+  background: #fbffd0;
+}
+
+#storeStatus {
+  height: 16px;
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+
+/* 右侧金额和时间 */
+
+.store-monitor {
+  text-align: left;
+}
+
+.store-monitor p {
+  margin: 12px 12px 5px;
+}
+
+.store-monitor strong {
+  font: bold 26px monospace;
+  display: block;
+  margin: 5px 12px 12px;
+}
+
+.store-monitor hr {
+  margin: 0 12px;
+  border: 0;
+  border-top: 1px dashed #aaa;
+}
+
+#storeLog {
+  margin: 8px 12px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* 底部进度条 */
+
+.store-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 16px;
+}
+
+.store-steps div {
+  border: 1px solid #aaa;
+  background: #eee;
+  color: #999;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.store-steps .active {
+  background: #edff00;
+  border-color: black;
+  color: black;
+}
+
+.store-steps .completed {
+  background: #f3f78b;
+  color: black;
+}
+
+/* 底部按钮 */
+
+.store-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+#storeAction,
+#back05b,
+#next05b {
+  border: 1px solid black;
+  padding: 10px 22px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#storeAction,
+#next05b {
+  background: #edff00;
+}
+
+#storeAction:disabled,
+#next05b:disabled,
+#back05b:disabled {
+  background: #eee;
+  color: #999;
+  cursor: default;
+}
+
+/* 便利店插画比例调整 */
+
+/* 购物篮缩小 */
+
+#storeBasket {
+  transform: scale(1.35);
+}
+
+/* 左侧包装食品放大 */
+
+#storeProductImage {
+  transform: scale(4);
+}
+
+/* 中央包装食品 */
+
+#storeStageProduct {
+  transform: scale(3.5);
+}
+
+/* 隐藏扫码机 */
+
+#storeScanner {
+  display: none !important;
+}
+
+/* 红色扫描线 */
+
+#storeLaser {
+  width: 36%;
+  left: 32%;
+  height: 2px;
+  animation: storeScanNew 0.8s infinite alternate;
+}
+
+@keyframes storeScanNew {
+  from { top: 25%; }
+  to { top: 55%; }
+}
+
+/* 微波炉缩小 */
+
+#storeMicrowave {
+  width: 72%;
+  height: 72%;
+  left: 14%;
+  top: 14%;
+}
+
+/* 微波炉内部区域 */
+
+#storeMicrowaveInside {
+  width: 43%;
+  height: 50%;
+  left: 17%;
+  top: 25%;
+  background: transparent;
+}
+
+/* 转盘放大 */
+
+#storeTurntable {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  bottom: 0;
+  scale: 2.8;
+}
+
+/* 食品放在转盘中央 */
+
+#storeHeatingFood {
+  width: 85%;
+  height: 90%;
+  left: 7.5%;
+  top: 5%;
+  scale: 3.2;
+}
+
+/* 去掉加热时的矩形背景 */
+
+.store-heating #storeMicrowaveInside {
+  animation: none;
+  background: transparent;
+}
+/* 统一所有窗口的关闭按钮 */
+
+.window .title-bar button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: black;
+  font-size: 18px;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  outline: none;
+}
+/* SCENE 05-C : DELIVERY */
+
+#scene05c {
+  width: min(1000px, 90vw);
+  height: 640px;
+  box-sizing: border-box;
+}
+
+#scene05c h1 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+#deliveryHint {
+  margin: 8px 0 14px;
+}
+
+/* 左侧手机 */
+
+.delivery-order {
+  height: 285px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#deliveryPhone {
+  width: 160px;
+  height: 210px;
+  object-fit: contain;
+  transform: scale(2);
+  pointer-events: none;
+}
+
+/* 中间配送区域 */
+
+#deliveryStage {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  flex-shrink: 0;
+}
+
+#deliveryMap {
+  position: absolute;
+  inset: 0;
+}
+
+#deliveryShop,
+#deliveryHome,
+#deliveryRider {
+  position: absolute;
+  object-fit: contain;
+}
+
+/* 餐厅 */
+
+#deliveryShop {
+  width: 30%;
+  height: 40%;
+  left: 3%;
+  top: 0;
+  transform: scale(2);
+}
+
+/* 房子 */
+
+#deliveryHome {
+  width: 30%;
+  height: 40%;
+  right: 3%;
+  top: 0;
+  transform: scale(2);
+}
+
+/* 虚线路径 */
+
+#deliveryRoad {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+/* 外卖员 */
+
+#deliveryRider {
+  width: 90px;
+  height: 90px;
+  left: 18.3%;
+  top: 32.5%;
+  transform: translate(-50%, -50%) scale(1.8);
+  z-index: 3;
+}
+
+/* 配送移动动画 */
+
+#deliveryRider.rider-moving {
+  animation: riderTravel 6s linear forwards;
+}
+
+@keyframes riderTravel {
+
+  0% {
+    left: 18.3%;
+    top: 32.5%;
+  }
+
+  22% {
+    left: 18.3%;
+    top: 67.5%;
+  }
+
+  78% {
+    left: 81.7%;
+    top: 67.5%;
+  }
+
+  100% {
+    left: 81.7%;
+    top: 32.5%;
+  }
+
+}
+
+/* 外卖纸袋和食物 */
+
+#deliveryBag,
+#deliveryMeal {
+  position: absolute;
+  width: 70%;
+  height: 90%;
+  left: 15%;
+  top: 5%;
+  object-fit: contain;
+}
+
+#deliveryBag {
+  transform: scale(2);
+  cursor: pointer;
+}
+
+#deliveryMeal {
+  transform: scale(1.65);
+}
+
+/* 纸袋和食物弹出动画 */
+
+.delivery-pop {
+  animation: deliveryPop 0.6s ease-out;
+}
+
+@keyframes deliveryPop {
+
+  0% {
+    scale: 0.3;
+    opacity: 0;
+  }
+
+  65% {
+    scale: 1.12;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+
+}
+
+/* 状态文字 */
+
+#deliveryStatus {
+  height: 16px;
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+
+#deliveryLog {
+  margin: 8px 12px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* 按钮 */
+
+#deliveryOrder,
+#deliveryReceive,
+#back05c,
+#next05c {
+  position: relative;
+  z-index: 5;
+  border: 1px solid black;
+  padding: 10px 22px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#deliveryOrder,
+#deliveryReceive,
+#next05c {
+  background: #edff00;
+}
+
+#deliveryOrder:disabled,
+#deliveryReceive:disabled,
+#next05c:disabled,
+#back05c:disabled {
+  background: #eee;
+  color: #999;
+  cursor: default;
+}
+/* 统一外卖页面的栏目标题 */
+
+#scene05c .panel-label {
+  background: #eee;
+  border-bottom: 1px solid black;
+  padding: 9px;
+  font: 11px monospace;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+/* SCENE 05-D : RESTAURANT */
+
+#scene05d {
+  width: min(1000px, 90vw);
+  height: 640px;
+  box-sizing: border-box;
+}
+
+#scene05d h1 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+#restaurantHint {
+  margin: 8px 0 14px;
+}
+
+/* 统一栏目标题 */
+
+#scene05d .panel-label {
+  background: #eee;
+  border-bottom: 1px solid black;
+  padding: 9px;
+  font: 11px monospace;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+
+/* 左侧菜单 */
+
+.restaurant-order {
+  height: 285px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+#restaurantMenuImage {
+  width: 150px;
+  height: 155px;
+  object-fit: contain;
+  transform: scale(2);
+  pointer-events: none;
+}
+
+#restaurantFoodName {
+  font-size: 13px;
+  position: relative;
+}
+
+#restaurantFoodPrice {
+  font-size: 12px;
+  color: #666;
+  position: relative;
+}
+
+/* 中间餐桌 */
+
+#restaurantStage {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  flex-shrink: 0;
+}
+
+#restaurantTable {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  left: 5%;
+  top: 5%;
+  object-fit: contain;
+  transform: scale(1.8);
+}
+
+#restaurantMeal {
+  position: absolute;
+  width: 55%;
+  height: 55%;
+  left: 22.5%;
+  top: 20%;
+  object-fit: contain;
+  transform: scale(1.8);
+  z-index: 2;
+}
+
+/* 食物弹出 */
+
+.restaurant-pop {
+  animation: restaurantPop 0.65s ease-out;
+}
+
+@keyframes restaurantPop {
+  0% {
+    scale: 0.3;
+    opacity: 0;
+  }
+
+  65% {
+    scale: 1.12;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* 热气动画 */
+
+#restaurantSteam {
+  position: absolute;
+  left: 35%;
+  top: 8%;
+  width: 30%;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#restaurantSteam span {
+  width: 9px;
+  height: 45px;
+  border-left: 3px solid #aaa;
+  border-radius: 50%;
+  animation: restaurantSteam 1.5s infinite;
+}
+
+#restaurantSteam span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+#restaurantSteam span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes restaurantSteam {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translateY(-25px);
+    opacity: 0;
+  }
+}
+
+/* 用餐动画 */
+
+.restaurant-eating {
+  animation: restaurantEating 2.4s linear forwards;
+}
+
+@keyframes restaurantEating {
+  0% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  60% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 状态文字 */
+
+#restaurantStatus {
+  height: 16px;
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+
+#restaurantLog {
+  margin: 8px 12px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* 按钮 */
+
+#restaurantOrder,
+#restaurantEat,
+#restaurantPay,
+#back05d,
+#next05d {
+  position: relative;
+  z-index: 5;
+  border: 1px solid black;
+  padding: 10px 22px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#restaurantOrder,
+#restaurantEat,
+#restaurantPay,
+#next05d {
+  background: #edff00;
+}
+
+#restaurantOrder:disabled,
+#restaurantEat:disabled,
+#restaurantPay:disabled,
+#back05d:disabled,
+#next05d:disabled {
+  background: #eee;
+  color: #999;
+  cursor: default;
+}
+
+
+/* Final scenes */
+.final-window{width:min(1000px,90vw);max-height:calc(100vh - 100px);overflow:auto;}
+.final-content{padding:22px 36px 24px;text-align:center}.final-content h1{font-size:25px;margin:0 0 8px}.final-content p{font-size:14px;margin:8px 0 18px}.final-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.final-nav button{border:1px solid #111;background:white;padding:10px 20px;font-size:13px}.final-nav .yellow{background:#edff00}.result-food{width:250px;height:200px;object-fit:contain;transform:scale(1.65);pointer-events:none}.result-values{display:flex;justify-content:center;gap:70px;margin:8px 0 24px;font-size:14px}.result-values strong{display:block;font:bold 34px monospace;margin-top:8px}.comparison-summary{display:flex;justify-content:space-between;border:1px dashed #999;padding:10px 12px;margin-bottom:16px;font-size:12px}#comparisonCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.compare-card{border:1px solid #111;padding:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:7px}.compare-card.experienced{background:#f5f8b5}.compare-card img{width:100%;height:90px;object-fit:contain;transform:scale(1.8);pointer-events:none}.compare-card b,.compare-card small{position:relative}.compare-card small{font-size:11px;color:#666}.compare-card hr{width:100%;border:0;border-top:1px dashed #999}.compare-card strong{font:bold 23px monospace}.meter{width:100%;height:7px;background:#ddd;margin-bottom:5px}.meter i{display:block;height:100%;background:#777}.meter.time i{background:#b5c000}#comparisonInsight{background:#f3f3f3;padding:12px;margin-top:15px;font-size:13px}#comparisonInsight small{display:block;margin-top:8px;color:#666;font-size:10px}.receipt-content{background:#eee;padding:16px 30px;text-align:center;min-height:400px}#printStage img{width:220px;height:125px;object-fit:contain;transform:scale(1.8)}#printStage p{font-size:12px;margin:0 0 8px}#receiptPaper{width:310px;max-width:100%;margin:auto;background:white;color:#111;padding:18px 20px;font:11px/1.45 monospace;text-align:left;position:relative;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}#receiptPaper:before,#receiptPaper:after{content:'';position:absolute;left:0;right:0;height:6px;background:linear-gradient(135deg,#eee 25%,transparent 25%) 0 0/12px 12px,linear-gradient(225deg,#eee 25%,transparent 25%) 0 0/12px 12px}#receiptPaper:before{top:0}#receiptPaper:after{bottom:0;transform:rotate(180deg)}#receiptPaper header{text-align:center}#receiptPaper header b{font-size:19px;display:block}#receiptPaper header small{display:block;font-size:10px}#receiptPaper hr{border:0;border-top:1px dashed #777;margin:7px 0}.receipt-row{display:flex;justify-content:space-between;gap:8px}.receipt-total{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px;margin-top:5px}.receipt-total strong{font-size:20px}#receiptPaper p{text-align:center;font-size:11px;color:#111;margin:7px 0}.receipt-barcode{height:23px;margin:7px 20px;background:repeating-linear-gradient(90deg,#111 0 2px,white 2px 4px,#111 4px 5px,white 5px 8px,#111 8px 11px,white 11px 13px)}.receipt-footer{display:block;text-align:center;font-size:9px}.printing{animation:paperPrint 1.5s ease-out both;transform-origin:top}.printed{animation:paperSettle .45s ease-out}@keyframes paperPrint{from{clip-path:inset(0 0 100% 0);transform:translateY(-20px)}to{clip-path:inset(0);transform:translateY(0)}}@keyframes paperSettle{0%{transform:scale(.94)}65%{transform:scale(1.025)}100%{transform:scale(1)}}@media(max-width:650px){.final-content{padding:15px}#comparisonCards{grid-template-columns:repeat(2,1fr)}.compare-card strong{font-size:18px}.result-values{gap:20px}.final-nav button{padding:8px;font-size:11px}}
+
+/* Scene 07 manual print */
+#printStage{min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}#printStage[hidden]{display:none!important}#printStage img{width:260px;height:180px;object-fit:contain;transform:scale(1.6);pointer-events:none}#print07{position:relative;z-index:1;background:#edff00;border:1px solid #111;padding:12px 38px;cursor:pointer;font:inherit}#print07:disabled{cursor:default}#receiptPaper.receipt-pop{animation:receiptPop .48s cubic-bezier(.2,.8,.3,1.2) both;transform-origin:center}@keyframes receiptPop{0%{opacity:0;transform:scale(.65)}65%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}
+
+/* Scene 07: stationary printer with paper feed */
+.printer-visual{position:relative;width:260px;height:180px;transform:translateX(-20px);isolation:isolate}
+#printStage .printer-visual img{display:block;position:relative;z-index:1}
+.printer-feed{position:absolute;z-index:2;left:calc(50% - 23px);top:90px;width:72px;height:112px;box-sizing:border-box;border:1px solid #aaa;background:repeating-linear-gradient(to bottom,#fff 0 12px,#e6e6e6 12px 13px,#fff 13px 17px);clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
+#printStage.printer-running .printer-feed{animation:feedReceipt 1.15s linear both}
+@keyframes feedReceipt{0%{opacity:1;clip-path:inset(0 0 100% 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+
+/* Seamless extension of the existing illustrated receipt. */
+.printer-feed{left:104.5px;top:128px;width:84.5px;height:65px;z-index:2;border:1px solid #777;border-top:0;background:linear-gradient(#fff 0 10px,transparent 10px),repeating-linear-gradient(to bottom,#fff 0 13px,#eee 13px 14px,#fff 14px 19px);transform-origin:top;}
+
+/* SCENE 06 — compact cost report, independent of other windows */
+#scene06{width:min(1000px,calc(100vw - 40px));border:1px solid #111;box-shadow:none;max-height:calc(100vh - 110px)}
+#scene06 .title-bar{border-bottom:1px solid #111}
+#scene06 .title-bar button{background:transparent;border:none;width:24px;height:24px;font-size:18px;line-height:normal;padding:0}
+#scene06 .report-content{padding:22px 30px 20px;text-align:left}
+#scene06 h1{font-size:25px;text-align:center;margin:0 0 6px}
+#scene06 .report-subtitle{font-size:13px;text-align:center;margin:0 0 16px}
+.report-context{display:flex;justify-content:space-between;gap:8px;font:12px Arial,sans-serif;padding:9px 12px;border:1px dashed #aaa;margin-bottom:12px}
+.report-grid{display:grid;grid-template-columns:0.85fr 1.4fr;gap:12px}
+.report-panel{border:1px solid #111;min-width:0}
+.report-panel h2{font:11px monospace;margin:0;padding:9px;background:#efefef;border-bottom:1px solid #111}
+.report-result{display:grid;gap:10px;padding:12px}
+.report-result>div{padding:8px 10px;border-bottom:1px dashed #bbb;display:flex;flex-direction:column;gap:4px}
+.report-result>div:last-child{border:1px solid #111;background:#f6f8c0}
+.report-result span{font-size:12px;color:#555}
+.report-result strong{font:bold 26px monospace;letter-spacing:-.8px}
+.report-chart{padding:12px}
+.report-chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:14px}
+.report-toggle{display:flex;flex-shrink:0}
+.report-toggle button{border:1px solid #111;background:white;padding:6px 10px;font-size:11px}
+.report-toggle button+button{border-left:0}
+.report-toggle button[aria-pressed=true]{background:#edff00}
+#scene06 #comparisonCards{display:grid;grid-template-columns:1fr;gap:14px}
+.report-bar-row{display:grid;grid-template-columns:78px minmax(0,1fr) 83px;align-items:center;gap:9px;font-size:12px}
+.report-method{white-space:nowrap}
+.report-track{height:18px;background:#eee;border:1px solid #bbb}
+.report-track i{display:block;height:100%;background:#a3a3a3;transition:width .35s ease}
+.is-experienced .report-track i{background:#edff00;border-right:1px solid #111}
+.report-bar-row strong{text-align:right;font:bold 15px monospace;white-space:nowrap}
+.report-legend{display:flex;gap:14px;margin-top:17px;color:#555;font-size:11px}
+.report-legend span{display:flex;align-items:center;gap:5px}
+.report-legend i{display:inline-block;width:10px;height:10px;background:#edff00;border:1px solid #888}
+.report-legend span+span i{background:#a3a3a3}
+.report-hidden-cost{margin-top:12px}
+.report-hidden-cost h2 span{font:11px Arial,sans-serif;color:#555;margin-left:8px}
+#scene06 #comparisonInsight{background:white;text-align:left;margin:0;padding:10px 12px;font-size:13px;line-height:1.5}
+#scene06 #comparisonInsight small{margin-top:4px}
+#scene06 .final-nav{margin-top:14px}
+#scene06 .final-nav button:hover{background:#111;color:#edff00}
+@media(max-width:700px){#scene06 .report-content{padding:15px} .report-grid{grid-template-columns:1fr}.report-result{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.report-result>div{padding:5px}.report-result strong{font-size:17px}.report-context{flex-wrap:wrap}.report-bar-row{grid-template-columns:70px minmax(0,1fr) 72px}.report-bar-row strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.report-track i{transition:none}}
+
+/* New artwork: scene-specific fitted copies, originals retained. */
+#scene05a .ingredient-item img {width:62px;height:36px;object-fit:contain;transform:none;flex-shrink:0;padding:2px 8px;box-sizing:border-box}
+#panImage[src="images/fit-guo.png"] {width:88%;height:85%;object-fit:contain;transform:none;position:absolute;left:6%;top:7%}
+#addedIngredients {left:39%;top:52%;width:100px;height:72px;gap:3px}
+#addedIngredients img {width:28px;height:28px;margin:0;scale:1;object-fit:contain}
+#storeProductImage {width:76%;height:150px;transform:none;object-fit:contain;margin-bottom:12px}
+#storeBasket {width:160px;height:122px;left:50%;top:54%;transform:translate(-50%,-50%);z-index:3}
+#storeStageProduct {width:144px;height:121px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+#storeStage.in-basket #storeStageProduct {width:100px;height:84px;top:36%;clip-path:inset(0 0 47% 0)}
+#storeLaser {left:calc(50% - 30px);width:60px;height:2px;animation:barcodeFit .65s infinite alternate}
+@keyframes barcodeFit {from{top:calc(50% + 27px)}to{top:calc(50% + 45px)}}
+#storeMicrowave {width:252px;height:167px;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain}
+#storeMicrowaveInside {width:170px;height:110px;left:calc(50% - 111px);top:calc(50% - 55px);background:transparent}
+#storeTurntable {display:none}
+#storeHeatingFood {width:82px;height:69px;left:44px;top:29px;scale:1;object-fit:contain}
+#deliveryRider {width:78px;height:50px;left:18.333%;top:38%;transform:translate(-50%,-50%)}
+@keyframes riderTravel {0%{left:18.333%;top:38%}25%{left:18.333%;top:80%}75%{left:81.667%;top:80%}100%{left:81.667%;top:38%}}
+#restaurantTable {width:260px;height:136px;left:50%;top:50%;transform:translate(-50%,-50%)}
+#restaurantMeal {width:145px;height:97px;left:50%;top:39%;transform:translate(-50%,-50%)}
+#restaurantBill {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:160px;padding:13px 12px;background:white;border:1px solid #888;font:11px monospace;box-sizing:border-box;text-align:center}
+.bill-line {display:flex;justify-content:space-between;gap:5px;text-align:left;border-top:1px dashed #999;margin-top:9px;padding-top:7px;font-size:10px}
+.bill-total {font-size:12px}.bill-barcode {height:22px;margin-top:12px;background:repeating-linear-gradient(90deg,#222 0 2px,white 2px 4px,#222 4px 5px,white 5px 8px)}
+#storeStage.in-basket #storeStageProduct {top:42%;clip-path:inset(0 0 40% 0)}
+
+/* SCENE 05-D: new tabletop artwork only */
+#restaurantTable {width: min(260px, 88%);height:166px;left:50%;top:50%;transform:translate(-50%,-50%)}
+#restaurantMeal {width:125px;height:84px;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+/* Basket: package in front of handles; lower barcode hidden behind rim. */
+#storeBasket {width:146px;height:111px;top:54%}
+#storeStage.in-basket #storeStageProduct {width:118px;height:99px;top:calc(54% - 45px);z-index:4;clip-path:inset(0 0 32% 0)}
+
+/* SCENE 07: hand-drawn paper, aligned with original outlet */
+.printer-feed{left:104.5px;top:128px;width:84.5px;height:44px;border:0;background:url("../images/printer-paper-drawn.png") center top/100% 100% no-repeat;}
+
+/* One continuous sheet covers the original paper from the printer slot.
+   Animate its height, not a second adjoining image. */
+.printer-feed{left:104px;top:86px;width:85.8px;height:47px;opacity:1;clip-path:none;border:0;background:url("../images/printer-paper-drawn.png") center/100% 100% no-repeat;}
+#printStage.printer-running .printer-feed{animation:singlePaperFeed 1.15s linear both}
+@keyframes singlePaperFeed{from{height:47px}to{height:90px}}
+
+/* Shorter washing effects */
+.wash-bubble{animation:bubbleAppear .45s forwards}
+.food-disappear{animation:foodDisappear .8s forwards}
+
+/* SCENE 06: subtle focus on each report panel without layout reflow. */
+#scene06 .report-panel {position:relative;background:white;transform-origin:center;transition:transform .18s ease-out}
+#scene06 .report-toggle button {min-width:58px}
+@media (hover:hover) and (pointer:fine) {
+  #scene06 .report-panel:hover {transform:scale(1.025);z-index:2}
+  #scene06 .report-panel:hover > h2 {background:#f6f8c0}
+}
+@media (prefers-reduced-motion:reduce) {
+  #scene06 .report-panel {transition:none}
+  #scene06 .report-panel:hover {transform:none}
+}
+
+/* Bold monetary and duration values only; retain existing UI typography. */
+@font-face {
+  font-family: 'Meal Data';
+  src: url('../fonts/IBMPlexSans_700Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+2000-206F,U+20A9,U+2212;
+}
+@font-face {
+  font-family: 'Meal Data Korean';
+  src: url('../fonts/IBMPlexSansKR-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+#priceValue, #scene05a .cooking-monitor strong, .store-monitor strong,
+.result-values strong, .report-result strong, .report-bar-row strong {
+  font-family: 'Meal Data', 'Meal Data Korean', Arial, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 0;
+  letter-spacing: normal;
+}
+#scene05a .ingredient-source {
+  margin: 0; padding: 0 12px; font-size: 10px; line-height: 1.3; color: #666; text-align: center; flex: 1; min-width: 0;
+}
+
+/* Unified numeral and Korean-unit typography, plus report and desktop headings. */
+@font-face {
+  font-family: 'Meal Noto';
+  src: url('../fonts/NotoSansKR.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+#priceValue, #scene05a .cooking-monitor strong, .store-monitor strong,
+.result-values strong, .report-result strong, .report-bar-row strong {
+  font-family: 'Meal Noto', Arial, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 0;
+}
+.desktop-header, #scene06 .report-panel h2 {
+  font-family: 'Meal Noto', Arial, sans-serif;
+  font-weight: 400;
+  font-feature-settings: 'zero' 0;
+}
+
+#scene05a .cooking-navigation { align-items: center; }
+#scene05a .cooking-navigation button { flex-shrink: 0; }
+
+/* SCENE 06: reveal each bar from its left edge on every chart render. */
+#scene06 .report-track i {
+  transform-origin: left center;
+  animation: mealReportGrow .65s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes mealReportGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene06 .report-track i { animation: none; }
+}
+
+/* Match the price slider endpoint numerals to the data typography. */
+#scene03 .price-range {
+  font-family: 'Meal Noto', Arial, sans-serif;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 0;
+}
+
+/* SCENE 07: use the same Korean and numeric typography as the report. */
+#receiptPaper {
+  font-family: 'Meal Noto', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 0;
+}
+#receiptPaper .receipt-total strong {
+  font-family: inherit;
+  font-weight: 700;
+}
